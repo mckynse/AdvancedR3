@@ -51,12 +51,14 @@ tar_source()
 # Replace the target list below with your own:
 list(
   tar_target(
-    name = data,
-    command = tibble(x = rnorm(100), y = rnorm(100))
+    name = data_file,
+    command = "data/cv-risk.csv",
+    format = "file"
     # format = "qs" # Efficient storage for general data objects.
+    # by telling targets that it's a file, it tracks if the file changes.
   ),
   tar_target(
-    name = model,
-    command = coefficients(lm(y ~ x, data = data))
+    name = cv_risk,
+    command = readr::read_csv(data_file, show_col_types = FALSE)
   )
 )
