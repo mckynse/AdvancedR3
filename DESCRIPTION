@@ -8,3 +8,6 @@ BugReports: https://github.com/mckynse/AdvancedR3/issues
 Imports: 
     fs,
     here
+Suggests: 
+    styler,
+    usethis
