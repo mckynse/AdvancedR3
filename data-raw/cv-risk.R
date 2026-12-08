@@ -7,3 +7,6 @@ if (!fs::file_exists(cv_risk_path)) {
     mode = "wb"
   )
 }
+
+# usethis package has a function to add a Description file if your project does not have one already
+
