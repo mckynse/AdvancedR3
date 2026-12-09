@@ -88,4 +88,13 @@ targets::tar_read(cv_risk) |>
   fit_model(outcome_death ~ score2_10y)
 ```
 
+## Using functional programming to run multiple models
+
+```{r}
+data <- tar_read(cv_risk)
+
+
+
+
+```
 

@@ -52,20 +52,48 @@ create_plot_counts <- function(data) {
     )
 }
 
-#' Fitted model function
+#' Fit the model to the data and get the results.
 #'
-#' @param data transformed data
-#' @param model fitted model
+#' @param data The data to fit.
+#' @param model The formula.
 #'
-#' @returns odds ratio for numeric variables in the data set
+#' @returns A tibble of the results: odds ratio for numeric variables in the data set
 
 fit_model <- function(data, model) {
-  stats::glm(
+  subsetted_data <- data |>
+    dplyr::select(all.vars(model))
+
+  transformed_data <- subsetted_data |>
+    dplyr::mutate(
+      dplyr::across(tidyselect::where(is.numeric), \(x) as.vector(scale(x)))
+    )
+
+  fitted_model <- stats::glm(
     formula = model,
     data = transformed_data,
     family = stats::binomial(link = logit)
-  ) |> broom::tidy(exponentiate=TRUE) |>
+  )
+
+  fitted_model |>
+    broom::tidy(exponentiate=TRUE) |>
     dplyr::mutate(
-      model = deparse(model, width.cutoff = 200), .before = tidyselect::everything()
+      model = deparse(model, width.cutoff = 200),
+      .before = tidyselect::everything()
     )
 }
+
+#' Fitting all models into a tibble of results
+#'
+#' @param data The data frame to fit the models to
+#'
+#' @returns A data frame with results from all models
+
+fit_all_models <- function(data) {
+  list(
+    outcome_death ~ score2_10y,
+    outcome_death ~ ascvd_pce_10y
+  ) |>
+    purrr::map(\(model) fit_model(data, model)) |>
+    purrr::list_rbind()
+}
+
