@@ -51,3 +51,21 @@ create_plot_counts <- function(data) {
       y = "Count"
     )
 }
+
+#' Fitted model function
+#'
+#' @param data transformed data
+#' @param model fitted model
+#'
+#' @returns odds ratio for numeric variables in the data set
+
+fit_model <- function(data, model) {
+  stats::glm(
+    formula = model,
+    data = transformed_data,
+    family = stats::binomial(link = logit)
+  ) |> broom::tidy(exponentiate=TRUE) |>
+    dplyr::mutate(
+      model = deparse(model, width.cutoff = 200), .before = tidyselect::everything()
+    )
+}

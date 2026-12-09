@@ -80,4 +80,12 @@ fitted_model |>
 
 ```
 
+## Exercise 20.7
+
+```{r}
+
+targets::tar_read(cv_risk) |>
+  fit_model(outcome_death ~ score2_10y)
+```
+
 
