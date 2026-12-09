@@ -75,6 +75,6 @@ list(
   ),
   tar_target(
     name = model_results,
-    command = fit_all_models()
+    command = fit_all_models(cv_risk)
   )
 )
