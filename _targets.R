@@ -72,5 +72,9 @@ list(
   tar_target(
     name = plot_counts,
     command = create_plot_counts(cv_risk)
+  ),
+  tar_target(
+    name = model_results,
+
   )
 )
