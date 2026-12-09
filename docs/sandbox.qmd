@@ -58,4 +58,26 @@ transformed_data <- subsetted_data |>
 
 # \(x) lambda function, generalizing and use as a repeated function (the x (x name) is for where the data is numeric in the dataset) <- we are looking to normalize numeric values
 # scale takes any kind of numeric input -> make it into a vector, otherwise we just get a matrix vector (matrix with just one column)
+
+fitted_model <- glm(
+  formula = model,
+  data = transformed_data,
+  family = binomial(link = logit)
+)
+
+fitted_model |> 
+  broom::tidy()
+#see log odds ratio in a table, but we want the odds ratio to analyze
+
+fitted_model |> 
+  broom::tidy(exponentiate=TRUE) |> 
+  mutate(
+    model = deparse(model, width.cutoff = 200), .before = everything()
+  )
+
+#deparse() takes a model and makes it into a string
+#200 is arbitrary big
+
 ```
+
+
