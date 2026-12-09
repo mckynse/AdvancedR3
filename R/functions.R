@@ -35,9 +35,9 @@ create_table_descriptive_stats <- function(data) {
 
 create_plot_counts <- function(data) {
   data |>
-    dplyr::select(where(is.logical)) |>
-    tidyr::pivot_longer(everything()) |>
-    ggplot2::ggplot(aes(x = value)) +
-    geom_bar() +
-    facet_wrap(vars(name))
+    dplyr::select(dplyr::where(is.logical)) |>
+    tidyr::pivot_longer(tidyselect::everything()) |>
+    ggplot2::ggplot(ggplot2::aes(x = value)) +
+    ggplot2::geom_bar() +
+    ggplot2::facet_wrap(ggplot2::vars(name))
 }
