@@ -108,3 +108,27 @@ fit_all_models <- function(data) {
     )
 }
 
+#' Plot the estimates and standard errors of the model results
+#'
+#' @param model_results Results input to be plotted
+#'
+#' @returns Dot and whisker plot of results, predictor as a function of estimate
+
+create_plot_model_results <- function(model_results) {
+  targets::tar_read(model_results) |>
+    dplyr::filter(stringr::str_detect(term, predictor)) |>
+    dplyr::mutate(model = dplyr::case_when(
+      stringr::str_count(model, "\\w+") > 3 ~ "Adjusted",
+      .default =  "Unadjusted"
+    )) |>
+    ggplot2::ggplot(ggplot2::aes(
+      y = predictor,
+      x = estimate,
+      xmin = estimate - std.error,
+      xmax = estimate + std.error,
+      colour = model
+    )) +
+    ggplot2::geom_pointrange(position = position_dodge(width = 0.2)) +
+    ggplot2::geom_vline(xintercept = 1, linetype = "dashed") +
+    ggplot2::facet_grid(cols = vars(outcome))
+}

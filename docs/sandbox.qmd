@@ -107,3 +107,12 @@ tar_read(model_results) |>
 #the word() counts spaces, so words are defined by spaces
 ```
 
+## Creating plot model results
+
+```{r}
+
+
+# Test it with:
+create_plot_model_results(targets::tar_read(model_results))
+```
+
