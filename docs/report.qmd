@@ -44,7 +44,31 @@ tar_read(plot_counts) |>
 tar_read(model_results) |> 
   dplyr::filter(stringr::str_detect(predictor, term)) |> 
   dplyr::select(-term, -statistic, -p.value) |> 
+  dplyr::mutate(dplyr::across(tidyselect::where(is.numeric), \(x) round(x, digits = 2) 
+                              )) |> 
+  dplyr::mutate(estimate_se = glue::glue("{estimate}", "({std.error})"), .after = model) |> 
   knitr::kable()
+```
 
+
+### Figure of model estimates
+
+```{r}
+tar_read(model_results) |> 
+  dplyr::filter(stringr::str_detect(term, predictor)) |> 
+  dplyr::mutate(model = case_when(
+    stringr::str_count(model, "\\w+") > 3 ~ "Adjusted",
+    .default =  "Unadjusted"
+  )) |> 
+  ggplot2::ggplot(aes(
+    y = predictor,
+    x = estimate,
+    xmin = estimate - std.error,
+    xmax = estimate + std.error,
+    colour = model
+  )) + 
+  geom_pointrange(position = position_dodge(width = 0.2)) +
+  geom_vline(xintercept = 1, linetype = "dashed") +
+  facet_grid(cols = vars(outcome))
 ```
 
