@@ -92,9 +92,18 @@ targets::tar_read(cv_risk) |>
 
 ```{r}
 data <- tar_read(cv_risk)
+```
 
+## Extracting info from the formula
 
+```{r}
+tar_read(model_results) |> 
+  dplyr::mutate(
+    outcome = stringr::word(model, 1),
+    predictor = stringr::word(model, 3),
+    .before = tidyselect::everything()
+  )
 
-
+#the word() counts spaces, so words are defined by spaces
 ```
 
